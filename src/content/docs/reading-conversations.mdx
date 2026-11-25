@@ -1,0 +1,47 @@
+---
+title: View Conversations
+description: Day separators, unread markers, edited messages and the other things you see in a chat.
+---
+
+import daySeparator from '../../assets/day-separator.png';
+import Figure from '../../components/Figure.astro';
+import Video from '../../components/Video.astro';
+
+Converse organizes your chat stream so it is easy to scan past discussions, spot unread
+messages, and view shared media without leaving the conversation.
+
+## Navigating chat history
+
+- Message history and day separators — scrolling up automatically fetches older archived messages from your XMPP server. Conversations are grouped under clear day headings, and a "New messages" line marks exactly where you last left off.
+
+<Figure
+    src={daySeparator}
+    alt="A chat with a heading for each day and a marker for unread messages"
+    caption="Day separators and a marker for new messages"
+/>
+
+- Layout customization — depending on how Converse is deployed on a site, the appearance and theme can be tailored using the [configuration settings](https://conversejs.org/docs/configuration/) and [theming options](https://conversejs.org/docs/theming/).
+
+### Message versions
+
+When someone edits a message (see [Managing sent messages](/manual/sending-messages/#managing-sent-messages)),
+a small pencil icon appears next to the message text. Click that icon to open the
+Message versions dialog and inspect the earlier revisions and timestamps.
+
+<Video name="message-versions" caption="Opening the message versions window for an edited message" />
+
+## Identifying participants
+
+- Avatars and sender names — every message shows the sender's display name, timestamp, and profile picture (vCard avatar). Clicking an avatar or name lets you view more details about that [contact](/manual/contacts/).
+- Group chat roles — in multi-user chatrooms, badges for participant roles (such as Admin or Moderator) appear next to sender names so you can tell who manages the room.
+- Mention highlights — when someone mentions your nickname in a group chat, the message is highlighted so you don't miss important replies.
+
+## Rich media & message types
+
+- Distinct message indicators — Converse visually distinguishes regular 1:1 messages, group chat messages, delivery receipts (checkmarks), system notices, live file-upload progress bars, and retracted or moderated messages.
+- Inline media — links to images, audio files, or videos are displayed directly inside the chat stream so you can view or play them in place.
+- Link preview cards — shared web links can expand into a preview card showing the page's title, thumbnail, and description when the server supports Open Graph metadata (such as Prosody's [mod_ogp](https://modules.prosody.im/mod_ogp)).
+
+:::note
+Emoji reactions are also supported when your server and chat partners support [XEP-0444 Message Reactions](https://xmpp.org/extensions/xep-0444.html), appearing directly below the message.
+:::

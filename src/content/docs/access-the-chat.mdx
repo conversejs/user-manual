@@ -1,0 +1,88 @@
+---
+title: Access the Chat
+description: Open the registration form, choose an XMPP provider and create an account.
+---
+
+import createAccountLink from '../../assets/create-account-link.png';
+import providerList from '../../assets/provider-list.png';
+import providerManual from '../../assets/provider-manual.png';
+import registrationForm from '../../assets/registration-form.png';
+import Figure from '../../components/Figure.astro';
+
+To start chatting on [Converse](https://conversejs.org/), you need an [XMPP](https://xmpp.org/about-xmpp/) account. If you already have one, you can head straight to [Logging In](/manual/logging-in/). Otherwise, creating an account is free and works much like getting an email address.
+
+## Choosing a provider
+
+Unlike centralized chat apps (such as WhatsApp or Telegram), XMPP is a federated,
+decentralized network. No single company owns it; instead, many independent servers
+(called providers) host accounts that can all talk to one another.
+
+You can browse curated, free public XMPP providers at
+[providers.xmpp.net](https://providers.xmpp.net/). When you pick a provider, your
+chat address (called a JID, or Jabber ID) looks just like an email address — for
+example, `yourname@example.com`.
+
+## Step 1: click "Create an account" on the login screen
+
+When you first open Converse, it displays the [login screen](/manual/logging-in/).
+Because account registration happens inside the chat client itself, you don't need to
+visit a separate website first — simply click the Create an account link at the bottom
+of the login screen to switch to the registration view:
+
+<Figure
+    src={createAccountLink}
+    alt="The Converse login screen with the Create an account link highlighted at the bottom"
+    caption="Click 'Create an account' at the bottom of the login screen to open the registration view"
+/>
+
+## Step 2: choose a provider
+
+Once you click Create an account, Converse opens the registration panel and displays a
+list of public providers from [XMPP Providers](https://providers.xmpp.net/) grouped into
+two categories:
+
+- Category A providers let you create your account directly inside Converse.
+- Category B providers ask you to register on their website first, and then [log in](/manual/logging-in/) here with the address they give you.
+
+<Figure
+    src={providerList}
+    alt="A list of XMPP providers, each with a Register button"
+    caption="The provider list in the registration view, with a Register button for each provider"
+/>
+
+Click Register next to the provider you want, or click Browse all providers
+to compare them on [providers.xmpp.net](https://providers.xmpp.net/).
+
+If your preferred server isn't listed, click Enter a provider manually, type its
+domain name, and click Fetch registration form:
+
+<Figure
+    src={providerManual}
+    alt="A field for entering an XMPP provider and a Fetch registration form button"
+    caption="Entering a provider domain manually"
+/>
+
+:::note[If your site already picked a provider]
+Some installations are configured for a single provider (via the [`registration_domain`](https://conversejs.org/docs/configuration/#registration_domain) setting). In that case, the provider selection step is skipped and you go straight to that provider's registration form.
+:::
+
+## Step 3: fill in the registration form
+
+After you select a provider, Converse fetches the account registration form directly
+from that server. Enter a username (Converse automatically appends the provider's domain)
+and a password, then click Register:
+
+<Figure
+    src={registrationForm}
+    alt="The account registration form, with username, domain suffix and password fields"
+    caption="The account registration form of the provider you chose"
+/>
+
+Once registered, you are automatically logged in and ready to [send your first message](/manual/first-message/).
+
+:::note[If registration isn't allowed]
+Not every XMPP server supports in-band registration from a chat client. If yours doesn't,
+Converse displays a message letting you know. Click Choose a different provider to pick
+another server, or create your account on the provider's website and [log in](/manual/logging-in/)
+with your new address.
+:::

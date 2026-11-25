@@ -1,0 +1,80 @@
+---
+title: Converse User Manual
+description: Learn how to register, sign in, chat, and manage contacts in Converse, the web-based XMPP chat client.
+template: splash
+hero:
+  tagline: Step-by-step guide to chatting with Converse
+  image:
+    file: ../../assets/logo.svg
+    alt: Converse.js logo
+    placement: left
+  actions:
+    - text: Get Started
+      link: /manual/access-the-chat/
+      icon: right-arrow
+    - text: Developer Docs
+      link: https://conversejs.org/docs/
+      variant: minimal
+      icon: external
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+import converseOverlayed from '../../assets/converse-overlayed.png';
+import Figure from '../../components/Figure.astro';
+import ConverseChat from '../../components/ConverseChat.astro';
+
+## What is Converse?
+
+[Converse](https://conversejs.org/) is an open-source, web-based [XMPP](https://xmpp.org/about-xmpp/) chat client that brings
+complete messaging freedom. It is built for communities, organizations, and teams
+that need a secure and customizable chat platform on the web.
+
+<Figure
+    src={converseOverlayed}
+    alt="The Converse chat client overlayed on a website"
+    caption="Converse overlayed on a website"
+/>
+
+### Why choose Converse?
+
+Converse provides a full-featured chat experience that can be run as a [standalone web app](https://chat.conversejs.org/) or integrated into any website:
+
+- Flexible deployment — use Converse as a full-page application, embed it inside a page layout, or display it as an overlayed chat widget on an existing website.
+- End-to-end privacy — keep your conversations private with [OMEMO encryption](https://conversejs.org/docs/features/#end-to-end-message-encryption-xep-0384-omemo) and manage communities with built-in moderation tools.
+- Rich messaging features — send [direct messages](/manual/sending-messages/), join group chatrooms, share files, and view [conversation history](/manual/reading-conversations/), typing indicators, read receipts, and desktop notifications.
+- Multilingual — translated into [over 45 languages](https://conversejs.org/docs/translations/) so people around the world can chat in their own language.
+- Open standard — built on XMPP with a [plugin architecture](https://conversejs.org/docs/development/plugin-development/) and zero vendor lock-in, working with any XMPP server.
+
+### Browse the manual by chapter
+
+Pick a chapter below to create your XMPP account, send messages, or organize your contacts.
+
+<CardGrid>
+  <Card title="Getting Started" icon="rocket">
+    New to Converse? Pick an XMPP provider, register an account, and send your first message.
+    - [Access the Chat (Account Creation) →](/manual/access-the-chat/)
+    - [Logging In & Trusted Devices →](/manual/logging-in/)
+    - [Sending Your First Message →](/manual/first-message/)
+  </Card>
+  <Card title="Sending Messages" icon="comment">
+    Compose multi-line messages, format text, attach files, quote replies, and edit sent messages. [Read more →](/manual/sending-messages/)
+  </Card>
+  <Card title="Viewing Conversations" icon="open-book">
+    Navigate chat history, inspect edited message versions, and view inline media previews. [Read more →](/manual/reading-conversations/)
+  </Card>
+  <Card title="Managing Contacts" icon="add-document">
+    Build your address book: add contacts by JID, review pending requests, and remove contacts. [Read more →](/manual/contacts/)
+  </Card>
+</CardGrid>
+
+## Try it out right here
+
+This page embeds the Converse chat client, so you can try the steps directly
+here. Click the Toggle chat button at the bottom right to open the control box,
+or follow the [Access the Chat](/manual/access-the-chat/) guide to create an account.
+
+<ConverseChat />
+
+:::note[License]
+This manual is released under the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/legalcode#languages) license.
+:::

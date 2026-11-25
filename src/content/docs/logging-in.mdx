@@ -1,0 +1,49 @@
+---
+title: Logging In
+description: Sign in to Converse with the XMPP address and password you were given.
+---
+
+import login from '../../assets/login.png';
+import Figure from '../../components/Figure.astro';
+
+Once you have your XMPP account details — whether provided by your organization or
+registered through [Access the Chat](/manual/access-the-chat/) — you are ready to sign in.
+
+<Figure
+    src={login}
+    alt="The Converse login screen"
+    caption="The login screen"
+/>
+
+## Entering your details
+
+To sign in to your account:
+
+1. Enter your XMPP address (JID) on the login screen. Include both your username
+   and your provider's domain, just like an email address (for example, `yourname@example.com`).
+2. Enter the password for your account.
+3. Click the Log in button to connect.
+
+Converse will connect to your provider and load your [contact list](/manual/contacts/) and
+[recent conversations](/manual/reading-conversations/). Once connected, you can jump right into
+[sending your first message](/manual/first-message/).
+
+## This is a trusted device
+
+The "This is a trusted device" checkbox is selected by default. When enabled, Converse
+caches your session data and encryption keys in the browser so the app starts faster
+next time.
+
+Uncheck this option if you are using a public or shared computer, or if you want your
+local data cleared when you sign out. Be sure to log out explicitly when you finish —
+closing the browser tab alone does not clear cached session data.
+
+:::caution
+On an untrusted device, [OMEMO end-to-end encryption](https://conversejs.org/docs/features/#end-to-end-message-encryption-xep-0384-omemo) is disabled because encryption keys cannot be stored safely in the browser. Leave the checkbox enabled on your personal devices if you want encrypted chats.
+:::
+
+:::note
+If you are signing in to a company or school account, your administrator will provide
+your exact JID and password, or your site may sign you in automatically through
+[single sign-on](https://conversejs.org/docs/session/).
+:::
