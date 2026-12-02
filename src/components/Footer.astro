@@ -5,36 +5,34 @@ import DefaultFooter from '@astrojs/starlight/components/Footer.astro';
 <DefaultFooter {...Astro.props} />
 
 <script>
-    // Dynamically update sponsor logos based on theme
-    document.addEventListener('DOMContentLoaded', () => {
-        const updateSponsorLogos = () => {
-            const isDarkMode = document.documentElement.classList.contains('dark');
-            const logos = document.querySelectorAll('.sponsor-logo');
+    // Dynamically update sponsor logos based on Starlight's data-theme attribute
+    const updateSponsorLogos = () => {
+        const isDarkMode = document.documentElement.dataset.theme === 'dark';
+        const logos = document.querySelectorAll('.sponsor-logo');
 
-            logos.forEach(img => {
-                const lightSrc = img.getAttribute('data-light-src');
-                const darkSrc = img.getAttribute('data-dark-src');
-
+        logos.forEach((img) => {
+            const lightSrc = img.getAttribute('data-light-src');
+            const darkSrc = img.getAttribute('data-dark-src');
+            if (img instanceof HTMLImageElement && lightSrc && darkSrc) {
                 img.src = isDarkMode ? darkSrc : lightSrc;
-            });
-        };
-
-        // Initial update
-        updateSponsorLogos();
-
-        // Watch for theme changes
-        const observer = new MutationObserver((mutations) => {
-            mutations.forEach((mutation) => {
-                if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-                    updateSponsorLogos();
-                }
-            });
+            }
         });
+    };
 
-        observer.observe(document.documentElement, {
-            attributes: true,
-            attributeFilter: ['class']
+    updateSponsorLogos();
+    document.addEventListener('DOMContentLoaded', updateSponsorLogos);
+
+    const observer = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+            if (mutation.type === 'attributes' && mutation.attributeName === 'data-theme') {
+                updateSponsorLogos();
+            }
         });
+    });
+
+    observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme'],
     });
 </script>
 
@@ -51,7 +49,7 @@ import DefaultFooter from '@astrojs/starlight/components/Footer.astro';
             <img class="sponsor-logo" data-light-src="https://conversejs.org/media/logos/litslink-light.svg" data-dark-src="https://conversejs.org/media/logos/litslink-dark.svg" alt="LITSLINK software development" />
         </a>
         <a href="https://www.keycdn.com?utm_source=conversejs" target="_blank" rel="noopener">
-            <img class="sponsor-logo" data-light-src="https://conversejs.org/logo/keycdn.png" data-dark-src="https://conversejs.org/logo/keycdn.png" alt="KeyCDN" />
+            <img class="sponsor-logo sponsor-logo--keycdn" data-light-src="https://conversejs.org/logo/keycdn.png" data-dark-src="https://conversejs.org/logo/keycdn.png" alt="KeyCDN" />
         </a>
     </div>
     <p class="sponsors-cta">

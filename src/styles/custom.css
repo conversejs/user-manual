@@ -1,0 +1,55 @@
+/* Dark mode contrast for the navbar yin-yang logo */
+[data-theme='dark'] .site-title img {
+    filter: invert(1);
+}
+
+/* Keep KeyCDN sponsor logo visible on dark backgrounds */
+[data-theme='dark'] .sponsor-logo--keycdn {
+    filter: brightness(0) invert(1);
+}
+
+/* Balanced typography scale for inner documentation pages */
+:root {
+    --sl-text-h1: 2rem;
+    --sl-text-h2: 1.5rem;
+    --sl-text-h3: 1.25rem;
+    --sl-text-h4: 1.125rem;
+}
+
+@media (min-width: 50rem) {
+    :root {
+        --sl-text-h1: 2.125rem;
+        --sl-text-h2: 1.5rem;
+        --sl-text-h3: 1.25rem;
+        --sl-text-h4: 1.125rem;
+    }
+
+    /* Keep the splash landing hero title prominent */
+    .hero h1 {
+        font-size: clamp(2.25rem, 4vw, 3rem);
+    }
+}
+
+/* Balance right sidebar width and center main content on wide viewports */
+@media (min-width: 72rem) {
+    :root {
+        --sl-sidebar-width: 16rem;
+        --sl-content-width: 48rem;
+    }
+
+    .right-sidebar-container {
+        width: 15rem !important;
+        flex-shrink: 0;
+    }
+
+    .right-sidebar {
+        width: 15rem !important;
+    }
+
+    [data-has-sidebar][data-has-toc] .main-pane {
+        --sl-content-margin-inline: auto !important;
+        flex: 1 1 0%;
+        min-width: 0;
+        width: auto !important;
+    }
+}
