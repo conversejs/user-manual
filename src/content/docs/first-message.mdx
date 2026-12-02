@@ -1,0 +1,47 @@
+---
+title: Sending Your First Message
+description: Start a chat with anyone on the XMPP network using their JID.
+---
+
+import Video from '../../components/Video.astro';
+
+Now that you are [logged in](/manual/logging-in/), you are ready to start chatting.
+You don't have to add someone to your [contacts](/manual/contacts/) before messaging
+them. You can open a direct conversation right away.
+
+## 1. Get your recipient's JID
+
+Because [XMPP](https://xmpp.org/about-xmpp/) is a federated network, you can chat with
+anyone on any public XMPP provider. You only need their Jabber ID (JID), which looks
+like an email address (for example, `friend@example.com`).
+
+## 2. Start a chat directly
+
+To open a new conversation:
+
+1. Open the menu next to Contacts in the control box and choose Start a new chat.
+2. Type or paste the recipient's full JID into the address field.
+3. Click Start Chat to open a conversation window with that person.
+
+<Video name="first-chat" caption="Starting a chat with an address that isn't in your contacts yet" />
+
+:::note
+Some Converse installations only allow messaging people who are already in your roster
+(configured via [`allow_non_roster_messaging`](https://conversejs.org/docs/configuration/#allow_non_roster_messaging)).
+If Start a new chat is not shown in the menu, add the person first as shown in
+[Managing Contacts](/manual/contacts/).
+:::
+
+## 3. Send your message
+
+Once the chat window is open:
+
+1. Type your message into the text box at the bottom of the chat.
+2. Press `Enter` on your keyboard (or click the send button in the toolbar).
+
+:::tip
+Press `Shift` + `Enter` to insert a new line without sending. Continue to
+[Sending Messages](/manual/sending-messages/) to learn about text formatting, file
+attachments, quoting, and message editing, or [View Conversations](/manual/reading-conversations/)
+to see how chat history works.
+:::

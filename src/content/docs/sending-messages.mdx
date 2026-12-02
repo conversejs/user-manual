@@ -1,0 +1,54 @@
+---
+title: Sending Messages
+description: Compose, format, quote and correct messages in a one-to-one chat.
+---
+
+import messageActions from '../../assets/message-actions.png';
+import Figure from '../../components/Figure.astro';
+import Video from '../../components/Video.astro';
+
+Once you've sent [your first message](/manual/first-message/), Converse gives you
+plenty of tools for everyday one-to-one conversations, from draft autosaving and
+text styling to file uploads and message corrections.
+
+## Composing your thoughts
+
+- Drafts and multi-line text: If you switch to another chat while typing, Converse
+  automatically saves your draft and restores it when you return. Press `Shift` + `Enter`
+  whenever you want to start a new line instead of sending.
+- Message length limits: Some deployments configure a maximum character count via the
+  [`message_limit`](https://conversejs.org/docs/configuration/#message_limit) setting. When enabled, a counter in the toolbar shows how many characters you have left.
+- Send controls: Press `Enter` on your keyboard or click the send button in the chat toolbar.
+
+<Video name="composing" caption="Writing a message, switching chats and coming back to the saved draft" />
+
+## Express yourself
+
+- Emojis: Open the emoji picker in the toolbar to browse or search for emojis, or type a colon (such as `:smile:`) for quick autocomplete suggestions. The picker remembers your preferred skin tone.
+- Text formatting: Converse supports [XMPP message styling (XEP-0393)](https://xmpp.org/extensions/xep-0393.html) so you can format text as you type: `*bold*`, `_italic_`, `~strikethrough~`, and `` `inline code` ``.
+
+## Sharing files & links
+
+- File attachments: Click the paperclip icon in the toolbar to upload one or more files over [HTTP File Upload (XEP-0363)](https://xmpp.org/extensions/xep-0363.html). A progress bar tracks the upload in real time.
+- Link and media previews: Image, audio, and video URLs can be rendered inline (see [View Conversations](/manual/reading-conversations/#rich-media--message-types)). Web links can also display a preview card with a title, image, and summary when your XMPP server provides Open Graph metadata (for example via Prosody's [mod_ogp](https://modules.prosody.im/mod_ogp)).
+
+<Video name="sharing-files" caption="Attaching a file and sharing a link" />
+
+## Managing sent messages
+
+Hover over any message and open its action menu (`⋯`) to access actions for that message:
+
+- Quote a message: Choose Quote to insert the selected message above your reply so it's clear what you are responding to.
+- Edit and fix typos: Choose Edit on a message you sent, update the text, and press `Enter`. Recipients on compatible clients see the updated message, and previous edits remain accessible under [message versions](/manual/reading-conversations/#message-versions).
+- Spoiler messages: Click the eye icon in the composer toolbar before sending to hide sensitive text behind a clickable spoiler banner.
+- Copy, reply, and retract: The same menu lets you copy message text, reply in group chats, or retract (delete) a message you sent.
+
+<Figure
+    src={messageActions}
+    alt="The message actions menu open on a sent message, showing Edit, Retract, Copy, Reply and Quote"
+    caption="Opening the message actions menu on a sent message to Edit, Retract, Copy, Reply, or Quote"
+/>
+
+:::note
+Multi-user chatrooms add group-specific features such as `@mentions`, highlight notifications, and moderation commands. See the [Converse features overview](https://conversejs.org/docs/features/) for the full list.
+:::

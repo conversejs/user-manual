@@ -1,0 +1,25 @@
+---
+/**
+ * Loads the Converse chat client from the CDN and boots it in overlayed mode,
+ * so readers can try out the steps described in the manual on the page itself.
+ *
+ * The module scripts run in document order, so `converse` is defined by the
+ * time the second one executes. Pin the version (e.g. `/14.0.0/dist/`) if you
+ * want the demo to stay on a known release.
+ */
+---
+
+<link rel="stylesheet" href="https://cdn.conversejs.org/dist/converse.min.css" />
+<script type="module" src="https://cdn.conversejs.org/dist/converse.min.js"></script>
+<script type="module" is:inline>
+    converse.initialize({
+        bosh_service_url: 'https://conversejs.org/http-bind/',
+        // Must be spelled `overlayed`: an unknown view_mode is silently ignored
+        // and Converse falls back to `fullscreen`, which renders the login form
+        // inline at the end of the page.
+        view_mode: 'overlayed',
+        // The login form has an autofocused field, and focusing it scrolls the
+        // whole document down to it on every page load.
+        auto_focus: false,
+    });
+</script>
