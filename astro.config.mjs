@@ -45,6 +45,7 @@ export default defineConfig({
                 EditLink: './src/components/EditLink.astro',
                 Footer: './src/components/Footer.astro',
                 Hero: './src/components/Hero.astro',
+                SocialIcons: './src/components/SocialIcons.astro',
             },
             social: [
                 { icon: 'github', label: 'GitHub', href: 'https://github.com/conversejs/user-manual' },
