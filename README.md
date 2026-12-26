@@ -1,29 +1,71 @@
-# The Converse user manual
+# The Converse User Manual
 
-This repo contains the [Sphinx](http://sphinx-doc.org/) source files for the user manual of [Converse](http://conversejs.org/).
+This repository contains the source files for the user manual of [Converse](https://conversejs.org/).
 
-The user manual was originally inside the [converse.js](https://github.com/conversejs/converse.js) repo, but has been moved here with `git filter-branch`.
+It is built with [Astro](https://astro.build/) and [Starlight](https://starlight.astro.build/),
+matching the technical documentation setup in [`converse.js/docs`](https://github.com/conversejs/converse.js/tree/master/docs).
 
-## How to generate HTML from the source files?
+## Project structure
 
-### Generate the HTML
+```text
+.
+├── public/                 # Static assets served as-is (favicon, video clips & posters)
+│   ├── favicon.ico
+│   └── videos/
+├── src/
+│   ├── assets/             # Screenshots & logos, optimized at build time by Astro
+│   ├── components/         # Hero.astro, Figure.astro, Video.astro, ConverseChat.astro, Footer.astro
+│   ├── content/docs/       # User manual pages (Markdown/MDX)
+│   │   ├── index.mdx
+│   │   ├── access-the-chat.mdx
+│   │   ├── logging-in.mdx
+│   │   ├── first-message.mdx
+│   │   ├── sending-messages.mdx
+│   │   ├── reading-conversations.mdx
+│   │   └── contacts.mdx
+│   └── content.config.ts   # Starlight content collection configuration
+├── astro.config.mjs        # Title, logo, sidebar, and `/manual/` base path
+├── Makefile                # Convenience build targets (`make html`, `make dev`, `make serve`)
+├── package.json
+└── tsconfig.json
+```
 
-You can generate the HTML by running:
+Pages are `.md` or `.mdx` files in `src/content/docs/`. Every page needs `title` and
+`description` frontmatter, and must be listed in the `sidebar` array in `astro.config.mjs`.
 
-    make html
+## Development
 
-The HTMl files will be located in `./html`
+Install the dependencies:
 
-Behind the scenes, what the `make html` command is doing, is to install [zc.buildout](http://www.buildout.org/en/latest/)
-and then using that to install Sphinx and its dependencies.
+```bash
+npm install
+```
 
-You'll need to have Python and [Virtualenv](https://virtualenv.pypa.io/en/latest/) available on your computer.
+Run the development server with live reloading:
 
-### Serving the documentation
+```bash
+npm run dev
+```
 
-To view the generated docs, you can run `make serve` and then open
-http://localhost:8001/docs/html/index.html in your browser.
+The site is served at http://localhost:4321/manual/.
 
-### License
+Build for production:
 
-The user manual documentation is released under the Creative Commons license [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/legalcode#languages).
+```bash
+npm run build
+# or: make html
+```
+
+The static HTML files are generated in `dist/`. Please don't commit them.
+
+## Live chat demo
+
+`src/components/ConverseChat.astro` loads Converse from
+[cdn.conversejs.org](https://cdn.conversejs.org) and starts it in overlay mode,
+so readers can try out the manual on the page itself. It is included on the
+introduction page (`src/content/docs/index.mdx`).
+
+## License
+
+The user manual documentation is released under the Creative Commons license
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/legalcode#languages).

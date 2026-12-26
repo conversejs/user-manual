@@ -1,0 +1,60 @@
+---
+title: Managing Contacts
+description: How to add, review and remove contacts in your Converse roster.
+---
+
+import addContact from '../../assets/add-contact.png';
+import pendingContact from '../../assets/pending-contact.jpg';
+import ungroupedContact from '../../assets/ungrouped-contact.png';
+import removeContact from '../../assets/remove-contact.png';
+import Figure from '../../components/Figure.astro';
+
+While you can [send a message to any JID directly](/manual/first-message/) without adding them first, adding people to your contacts list (your XMPP *roster*) lets you see when they are online and open conversations with a single click.
+
+## Adding a contact
+
+To add someone to your roster, open the menu next to Contacts in the left sidebar and click Add a contact. This opens the Add a Contact dialog where you can enter the person's XMPP address, an optional display name, and any groups you want to organize them under.
+
+<Figure
+    src={addContact}
+    alt="Adding a contact in Converse"
+    caption="The dialog for adding a new contact"
+/>
+
+Remember that an XMPP address (also called a JID or Jabber ID, explained in [Access the Chat](/manual/access-the-chat/#choosing-a-provider)) looks like an email address, combining the user's handle and their provider's domain with an `@` sign (for example, `tybalt@capulet.lit`).
+
+Once you click Add, Converse sends a contact subscription request:
+1. The person is added to your roster (your personal address book).
+2. You request permission to receive their online status updates (presence).
+
+If they are online, they will see your request immediately; otherwise, they will receive it the next time they [log in](/manual/logging-in/).
+
+### A pending contact
+
+The person you invite can accept or decline your request. Until they respond, they appear in your sidebar under the Pending contacts section.
+
+<Figure
+    src={pendingContact}
+    alt="A pending contact in the roster"
+    caption="A pending contact under Pending contacts in the left sidebar"
+/>
+
+### A normal contact
+
+Once the person accepts your request, a colored status indicator appears on their avatar (such as green for online or orange for away). Clicking their name in the roster opens a chat window where you can [send messages](/manual/sending-messages/) and [view your conversation history](/manual/reading-conversations/).
+
+<Figure
+    src={ungroupedContact}
+    alt="Normal, ungrouped contacts with status indicators"
+    caption="Normal contacts in your roster"
+/>
+
+## Removing a contact
+
+To remove a contact from your roster, hover over their name in the Contacts list, open the action menu on the right, and select Remove. After you confirm the prompt, the contact is removed from your address book.
+
+<Figure
+    src={removeContact}
+    alt="Removing a contact from the contact action menu"
+    caption="Removing a contact from the roster"
+/>
