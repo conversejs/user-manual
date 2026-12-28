@@ -1,15 +1,3 @@
-# You can set these variables from the command line.
-BUILDDIR		= ./
-HTTPSERVE	   	?= ./node_modules/.bin/http-server
-HTTPSERVE_PORT	?= 8001
-PAPER		   	=
-SPHINXBUILD	 	?= ./bin/sphinx-build
-SPHINXOPTS	  	=
-
-
-# Internal variables.
-ALLSPHINXOPTS   = -d $(BUILDDIR)/doctrees $(PAPEROPT_$(PAPER)) $(SPHINXOPTS) ./source
-
 .PHONY: all
 all: html
 
@@ -17,33 +5,33 @@ all: html
 help:
 	@echo "Please use \`make <target>' where <target> is one of the following:"
 	@echo ""
-	@echo " all             A synonym for 'make dev'."
-	@echo " html            Make standalone HTML files of the documentation."
-	@echo " serve           Serve this directory via a webserver on port 8000."
+	@echo " all             Build the standalone HTML files (alias for 'html')."
+	@echo " dev             Start the Astro development server with live reload."
+	@echo " html            Build standalone HTML files in dist/."
+	@echo " doc             Alias for 'html'."
+	@echo " serve           Preview the production build locally."
+	@echo " clean           Remove node_modules and dist/."
 
+node_modules: package.json
+	npm install
 
-########################################################################
-## Miscellaneous
-
-.PHONY: serve
-serve:
-	python -m SimpleHTTPServer $(HTTPSERVE_PORT)
-
-./bin/activate:
-	virtualenv .
-
-.installed.cfg: requirements.txt buildout.cfg
-	./bin/pip install -r requirements.txt
-	./bin/buildout -v
-
-dev: ./bin/activate .installed.cfg
-	
-########################################################################
-## Documentation
+.PHONY: dev
+dev: node_modules
+	npm run dev
 
 .PHONY: html
-html: dev 
-	rm -rf $(BUILDDIR)/html
-	$(SPHINXBUILD) -b html $(ALLSPHINXOPTS) $(BUILDDIR)/html
+html: node_modules
+	npx astro build
 	@echo
-	@echo "Build finished. The HTML pages are in $(BUILDDIR)/html."
+	@echo "Build finished. The HTML pages are in dist/."
+
+.PHONY: doc
+doc: html
+
+.PHONY: serve
+serve: node_modules
+	npm run preview
+
+.PHONY: clean
+clean:
+	rm -rf node_modules dist .astro
